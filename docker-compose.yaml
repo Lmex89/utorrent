@@ -1,0 +1,17 @@
+version: "3"
+services:
+  rutorrent:
+    image: ghcr.io/linuxserver/rutorrent:version-v3.10
+    container_name: rutorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /mnt/data/Plex/torrents-config:/config
+      - /mnt/data/Plex/downloads:/downloads
+    ports:
+      - 8091:80
+      - 5000:5000
+      - 51413:51413
+      - 6881:6881/udp
+    restart: unless-stopped
